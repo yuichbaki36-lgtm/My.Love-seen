@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Arabi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', serif;
+}
+
+body{
+    background:linear-gradient(135deg,#000,#111,#1a1a1a);
+    color:#FFD700;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    max-width:800px;
+    padding:20px;
+    z-index:2;
+}
+
+.title{
+    font-size:4rem;
+    font-weight:bold;
+    text-shadow:0 0 10px #FFD700,
+                 0 0 20px #FFD700,
+                 0 0 40px #FFD700;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #FFD700;
+    }
+    to{
+        text-shadow:0 0 30px #FFD700,
+                    0 0 60px #FFD700;
+    }
+}
+
+.photo{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #FFD700;
+    margin:25px 0;
+    box-shadow:0 0 25px #FFD700;
+}
+
+.message{
+    font-size:1.3rem;
+    line-height:1.8;
+    color:#fff;
+    margin-bottom:25px;
+}
+
+button{
+    background:#FFD700;
+    color:black;
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.hidden{
+    display:none;
+    margin-top:20px;
+    color:white;
+    font-size:1.3rem;
+}
+
+.gold{
+    position:absolute;
+    color:#FFD700;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1 class="title">🎂 Happy Birthday Arabi 👑</h1>
+
+<img src="Huigiug.jpg" class="photo" alt="Arabi">
+
+<p class="message">
+Today is your special day. ✨<br>
+May your life be filled with happiness,
+success, laughter, and unforgettable memories.<br><br>
+
+You deserve all the love and joy in the world.
+Happy Birthday, Arabi! 💛
+</p>
+
+<button onclick="giftOpen()">🎁 Open Your Gift</button>
+
+<div id="gift" class="hidden">
+💖 You are one of the most precious people.
+May all your dreams come true. ✨👑
+</div>
+
+</div>
+
+<script>
+function giftOpen(){
+    document.getElementById("gift").style.display="block";
+}
+
+const symbols = ["✨","👑","💛","🎉"];
+
+setInterval(()=>{
+    const item = document.createElement("div");
+
+    item.classList.add("gold");
+    item.innerHTML =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "vw";
+    item.style.animationDuration =
+      (3 + Math.random()*4) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>{
+        item.remove();
+    },7000);
+
+},300);
+</script>
+
+</body>
+</html>
